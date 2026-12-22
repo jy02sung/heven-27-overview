@@ -1,0 +1,38 @@
+flowchart LR
+  lv["LV 배터리 · 12 V 제안"]
+  ms["LVMS · LV 주 스위치"]
+  stop["정지 버튼 ×3 · 좌 · 우 · 운전석"]
+  bots["BOTS · 페달 과행정"]
+  ts["TSMS · 구동 주 스위치"]
+  sense["압력 · DC 전류 · BSPD 직결"]
+  bsp["BSPD · 독립 PCB"]
+  bms["BMS · 셀 감시"]
+  imd["IMD · 절연 감시"]
+  lock["인터락 · HVD 등"]
+  lamp["TSAL · 적색 · 녹색"]
+  air["AIR+ / AIR− · 양극·음극 격리"]
+  pre["초기 충전 · 실전압 ≥ 95%"]
+  sdc["차단 회로 · SDC · 직접 공급"]
+  start["시동 버튼 · 브레이크 필수"]
+  rtd["RTD 로직 · 구동 허가"]
+  sound["RTDS · 1–3 s · 80–90 dBA"]
+  dis["방전 회로 · SDC 개방 시"]
+  lv -->|LV| ms
+  ms -->|안전| stop
+  stop -->|안전| bots
+  bots -->|안전| ts
+  sdc -->|안전| air
+  sdc -->|안전| dis
+  start -->|안전| rtd
+  rtd -->|안전| sound
+  sdc -->|안전| rtd
+  ts -->|안전| lock
+  lock -->|안전| sdc
+  sense -->|안전| bsp
+  bsp -->|안전| sdc
+  ms -->|LV| bsp
+  bms -->|안전| sdc
+  imd -->|안전| sdc
+  sdc -->|안전| pre
+  air -->|안전| lamp
+  pre -->|안전| lamp

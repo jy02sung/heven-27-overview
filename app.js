@@ -15,7 +15,8 @@ function zoom(v){
  x=Math.max(-W/2,Math.min(W/2,x));y=Math.max(-H/2,Math.min(H/2,y))
  place()
 }
-function select(id){
+function select(id,highlight=true){
+ all('path[data-ends]').forEach(line=>{const hit=line.dataset.ends.split(' ').includes(id);line.style.opacity=highlight&&!hit?'.19':'1';line.style.strokeWidth=highlight&&hit?'3':'2.2'})
  key=id
  const [a,b,c,d]=model[id]
  const peers=g.edges.filter(e=>e.slice(0,2).includes(id)).map(([p,q])=>id===p?q:p)
@@ -37,18 +38,19 @@ function render(){
  $('#sub').textContent=f?'Formula Student Korea · EF　 /　48 V 설계안 · 80 kW 상한':'스마트 e-모빌리티 · EV　 /　48 V 설계안 · 10 kW 상한'
  all('.toggle button').forEach((b,i)=>b.setAttribute('aria-pressed',i===+f))
  all('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===t))
- W=1000; H=g.rows*112+16
- const pos=k=>[100+200*g.nodes[k][0],64+112*g.nodes[k][1]]
+ W=1024; H=g.rows*112+16
+ const pos=k=>[112+200*g.nodes[k][0],64+112*g.nodes[k][1]]
  let html='<defs>'+colors.map((c,i)=>'<marker id="m'+i+'" markerWidth="5" markerHeight="5" refX="4.6" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="'+c+'"/></marker>').join('')+'</defs>'
  g.edges.forEach(([a,b,i],j)=>{
  const [u,v]=pos(a),[r,s]=pos(b),dx=Math.sign(r-u),dy=Math.sign(s-v),off=((j%5)-2)*5
  let path
- if(!dy&&Math.abs(r-u)===200)path='M'+(u+dx*79)+' '+v+'H'+(r-dx*81)
+ if(a==='link'&&b==='lamp')path='M'+(u+79)+' '+v+'H1013V'+s+'H'+(r+81)
+ else if(!dy&&Math.abs(r-u)===200)path='M'+(u+dx*79)+' '+v+'H'+(r-dx*81)
  else if(!dx&&Math.abs(s-v)===112)path='M'+u+' '+(v+dy*33)+'V'+(s-dy*35)
  else if(!dy)path='M'+u+' '+(v-33)+'V'+(v-56+off)+'H'+r+'V'+(s-35)
  else if(!dx)path='M'+(u+(u>800?-79:79))+' '+v+'H'+(u+(u>800?-100:100)+off)+'V'+s+'H'+(r+(u>800?-81:81))
  else path='M'+(u+off)+' '+(v+dy*33)+'V'+(v+dy*56+off)+'H'+(r-dx*100+off)+'V'+(s+off)+'H'+(r-dx*81)
- html+='<path d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.2" '+(i===3?'stroke-dasharray="6 3"':'')+' marker-end="url(#m'+i+')"/>'
+ html+='<path data-ends="'+a+' '+b+'" d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.2" '+(i===3?'stroke-dasharray="6 3"':'')+' marker-end="url(#m'+i+')"/>'
  })
  for(const k of Object.keys(g.nodes)){
  const [u,v]=pos(k),[a,b]=model[k],c=colors['pack fuse air meter link inv motor hvd pre dis mp'.split(' ').includes(k)?0:['lv','ms','pdm','brake'].includes(k)?1:['apps','gear','sensors','vcu','can','dash'].includes(k)?3:2]
@@ -56,11 +58,12 @@ function render(){
  }
  map.innerHTML=html
  all('g[role]').forEach(el=>{el.onclick=()=>select(el.id);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(el.id)}}})
- select(key);zoom(1)
+ select(key,false);zoom(1)
 }
 all('.toggle button').forEach((b,i)=>b.onclick=()=>{f=!!i;render()})
 all('nav button').forEach((b,i)=>b.onclick=()=>{t=i;key='';render()})
 all('.zoom button').forEach((b,i)=>b.onclick=()=>zoom([z-.25,1,z+.25][i]))
+map.ondblclick=()=>{select(key,false);zoom(1)}
 map.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y]}
 map.onpointermove=e=>{
  if(!drag||z===1)return

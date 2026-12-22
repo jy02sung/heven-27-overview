@@ -1,0 +1,36 @@
+flowchart LR
+  pack["구동 배터리 · TSAC · 48 V안"]
+  fuse["주 퓨즈 · DC 보호"]
+  air["AIR+ / AIR− · 양극·음극 격리"]
+  meter["에너지미터 · 공통 음극 직렬"]
+  link["DC 링크 · 인버터 측"]
+  bms["BMS · 셀 감시"]
+  pre["초기 충전 · 실전압 ≥ 95%"]
+  hvd["HVD · 수동 분리"]
+  dis["방전 회로 · SDC 개방 시"]
+  mp["TSMP · 저항 · GND"]
+  inv["인버터 L / R · 좌우 독립 제어"]
+  motor["모터 L / R · 후진 금지"]
+  imd["IMD · 절연 감시"]
+  lock["인터락 · HVD 등"]
+  ts["TSMS · 구동 주 스위치"]
+  sdc["차단 회로 · SDC · 직접 공급"]
+  lamp["TSAL · 적색 · 녹색"]
+  pack -->|구동| fuse
+  fuse -->|구동| air
+  air -->|구동| hvd
+  hvd -->|구동| meter
+  meter -->|구동| link
+  link -->|구동| inv
+  inv -->|구동| motor
+  link -->|구동| dis
+  link -->|구동| mp
+  pack -->|신호| bms
+  ts -->|안전| sdc
+  sdc -->|안전| air
+  bms -->|안전| sdc
+  hvd -->|안전| lock
+  lock -->|안전| sdc
+  sdc -->|안전| pre
+  imd -->|안전| sdc
+  link -->|안전| lamp
