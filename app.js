@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const map=$('#map'), colors=['#c25b0c','#00836b','#ce3c4b','#2165bc'],types=['구동','LV','안전','신호']
 const repo='https://github.com/jy02sung/heven-27-overview'
 const url=f=>'https://www.ksae.org/jajak/bbs/?number='+(f?71837:71838)+'&mode=view&code=J_rule'
-let f=location.hash.includes('fsk'),t=Number(location.hash.split('-')[1])||0,key='pack',z=1,x=0,y=0,model,g,W,H,drag
+let f=location.hash.includes('fsk'),t=Number(location.hash.split('-')[1])||0,key=location.hash.split('-')[2]||'pack',z=1,x=0,y=0,model,g,W,H,drag
 if(![0,1,2,3].includes(t))t=0
 const code=()=>f?'FSK':'ESK'
 function place(){
@@ -30,9 +30,10 @@ function select(id,highlight=true){
  el.querySelectorAll('text').forEach((v,i)=>v.setAttribute('fill',on?(i?'#c5dbef':'white'):(i?'#45576c':'#162940')))
  })
 }
+let initialHighlight=Boolean(location.hash.split('-')[2])
 function render(){
  g=graph(f,t);model=architecture(f)
- if(!g.nodes[key])key=['pack','pack','sdc','vcu'][t]
+ if(!Object.hasOwn(g.nodes,key))key=['pack','pack','sdc','vcu'][t]
  history.replaceState(null,'','#'+code().toLowerCase()+'-'+t)
  $('#official').href=url(f)
  $('#sub').textContent=f?'Formula Student Korea · EF　 /　48 V 설계안 · 80 kW 상한':'스마트 e-모빌리티 · EV　 /　48 V 설계안 · 10 kW 상한'
@@ -58,7 +59,7 @@ function render(){
  }
  map.innerHTML=html
  all('g[role]').forEach(el=>{el.onclick=()=>select(el.id);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(el.id)}}})
- select(key,false);zoom(1)
+ select(key,initialHighlight);initialHighlight=false;zoom(1)
 }
 all('.toggle button').forEach((b,i)=>b.onclick=()=>{f=!!i;render()})
 all('nav button').forEach((b,i)=>b.onclick=()=>{t=i;key='';render()})

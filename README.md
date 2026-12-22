@@ -1,6 +1,6 @@
 # HEVEN 27 · 전장 시스템 구성도
 
-[ESK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#esk-0) · [FSK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#fsk-0) · [ESK Mermaid 및 블록 설명](ESK.md) · [FSK Mermaid 및 블록 설명](FSK.md)
+[ESK → FSK 전장 변경점](https://jy02sung.github.io/heven-27-overview/changes.html) · [ESK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#esk-0) · [FSK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#fsk-0) · [ESK Mermaid 및 블록 설명](ESK.md) · [FSK Mermaid 및 블록 설명](FSK.md)
 
 **설계 범위**는 차체와 에어로 파츠를 제외한 전장 전체다. 구동 팩부터 저전압 전원, 안전회로, 센서, 제어기, 표시장치, 하니스까지 HEVEN이 새로 구성한다. [2026 구성도](https://swallowlikeyoshi.github.io/heven-electric-diagram/)는 기능 분류에만 참고했다.
 
