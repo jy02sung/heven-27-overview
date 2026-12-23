@@ -7,13 +7,13 @@ flowchart LR
   bms["BMS · 셀 감시"]
   dis["방전 회로 · LV 상실 포함"]
   mp["TSMP · 직결 · 무퓨즈"]
-  inv["인버터 L / R · 좌우 독립 제어"]
-  motor["모터 L / R · 전진 · 후진"]
   stop["정지 버튼 ×3 · 좌 · 우 · 운전석"]
   bots["BOTS · 페달 과행정"]
   ts["HVMS · 구동 주 스위치"]
   sdc["차단 회로 · 시동 유지 회로"]
   lamp["적색 표시등 · 주 스위치 + 차단"]
+  inv["인버터 L / R · 좌우 독립 제어"]
+  motor["모터 L / R · 전진 · 후진"]
   pack -->|구동| fuse
   fuse -->|구동| air
   air -->|구동| meter
@@ -26,6 +26,6 @@ flowchart LR
   ts -->|안전| sdc
   sdc -->|안전| air
   bms -->|안전| sdc
+  sdc -->|안전| lamp
   stop -->|안전| bots
   bots -->|안전| ts
-  sdc -->|안전| lamp

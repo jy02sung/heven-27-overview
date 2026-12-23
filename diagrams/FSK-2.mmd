@@ -13,26 +13,31 @@ flowchart LR
   air["AIR+ / AIR− · 양극·음극 격리"]
   pre["초기 충전 · 실전압 ≥ 95%"]
   sdc["차단 회로 · SDC · 직접 공급"]
+  reset["외부 리셋 · 보호 동작 복귀"]
   start["시동 버튼 · 브레이크 필수"]
   rtd["RTD 로직 · 구동 허가"]
   sound["RTDS · 1–3 s · 80–90 dBA"]
   dis["방전 회로 · SDC 개방 시"]
+  charge["충전 SDC · 충전용 차단 회로"]
   lv -->|LV| ms
   ms -->|안전| stop
   stop -->|안전| bots
   bots -->|안전| ts
-  sdc -->|안전| air
-  sdc -->|안전| dis
   start -->|안전| rtd
   rtd -->|안전| sound
   sdc -->|안전| rtd
+  reset -->|안전| sdc
+  bsp -->|안전| sdc
+  bms -->|안전| charge
+  imd -->|안전| charge
+  sdc -->|안전| air
+  sdc -->|안전| dis
+  bms -->|안전| sdc
   ts -->|안전| lock
   lock -->|안전| sdc
   sense -->|안전| bsp
-  bsp -->|안전| sdc
-  ms -->|LV| bsp
-  bms -->|안전| sdc
   imd -->|안전| sdc
   sdc -->|안전| pre
   air -->|안전| lamp
   pre -->|안전| lamp
+  ms -->|LV| bsp

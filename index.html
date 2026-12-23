@@ -1,13 +1,78 @@
 <!doctype html>
-<html lang="ko" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEVEN 27 • 전장 시스템 구성도</title><meta name="description" content="HEVEN 48V 듀얼모터 전장 설계안과 ESK·FSK 2027 규정 비교"><meta name="page-type" content="software"><meta name="site-kind" content="software">
-<link rel="stylesheet" href="style.css?v=3"></head>
-<body><header><strong><i>///</i> HEVEN <em>27</em></strong><span>Electrical Systems</span><a href="changes.html" class="changes">ESK → FSK 변경점</a><button id="compare">규정 비교 ↗</button><a href="https://github.com/jy02sung/heven-27-overview">GitHub ↗</a></header>
-<main><section><div><h1>전장 시스템 구성도</h1><div id="sub"></div></div><div class="toggle"><button>ESK 2027</button><button>FSK 2027</button></div></section>
-<div class="workspace"><article><nav><button>전체 구성</button><button>구동 전력</button><button>안전 회로</button><button>제어 · CAN</button></nav>
-<div id="stage"><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="전장 구성도"></svg></div>
-<footer><div id="legend"></div><div class="zoom"><button aria-label="축소">−</button><button aria-label="화면 맞춤">100%</button><button aria-label="확대">+</button></div></footer></article>
-<aside><div id="detail" aria-live="polite"></div><div class="links"><a id="official" target="_blank" rel="noopener">공식 규정 ↗</a><button id="save">Mermaid ↓</button></div></aside></div>
-<p class="note">HEVEN 신규 전장 설계안 · 화살표는 기능 관계를 나타내며 배선 순서와 극성은 생략했습니다. 블록을 선택하면 연결선과 관련 조항이 표시됩니다. 두 번 누르면 전체 경로가 보입니다.</p></main>
-<dialog><form method="dialog"><button aria-label="닫기">×</button></form><h2>전장 규정 비교</h2><div id="rules"></div></dialog>
-<script src="model.js"></script><script src="graph.js"></script><script src="app.js?v=3"></script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HEVEN 27 · 전장 시스템 구성도</title>
+  <meta name="description" content="HEVEN 2027 전장 설계안과 ESK에서 FSK로 바뀌는 부품과 기능을 구성도에서 비교합니다.">
+  <meta property="og:title" content="HEVEN 27 · 전장 시스템 구성도">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="ESK와 FSK 전장 설계 및 규정 비교">
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+<a href="#main" class="skip">구성도로 건너뛰기</a>
+<header>
+  <div class="shell bar">
+    <div class="wordmark"><i></i>HEVEN <span>27</span></div>
+    <span class="unit">Electrical Systems</span>
+    <button id="compare"><i data-icon="book"></i>규정 비교</button>
+    <a class="github" href="https://github.com/jy02sung/heven-27-overview" aria-label="GitHub 저장소">GitHub <i data-icon="out"></i></a>
+  </div>
+</header>
+<main class="shell" id="main">
+  <div class="intro">
+    <div><h1>전장 시스템 구성도</h1><p id="sub"></p></div>
+    <div class="switches" role="group" aria-label="대회 및 변경점">
+      <button id="esk">ESK 2027</button>
+      <button id="fsk">FSK 2027</button>
+      <button id="diff"><i data-icon="diff"></i>변경점</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="sheet" aria-label="시스템 구성도">
+      <div class="controls">
+        <nav aria-label="시스템 선택">
+          <button><i data-icon="grid"></i>전체 구성</button>
+          <button><i data-icon="bolt"></i>구동 전력</button>
+          <button><i data-icon="shield"></i>안전 회로</button>
+          <button><i data-icon="cpu"></i>제어 · CAN</button>
+        </nav>
+        <button id="expand" aria-label="구성도 넓게 보기" title="넓게 보기"><i data-icon="expand"></i></button>
+      </div>
+      <div id="stage">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="전장 기능 연결도" role="group"></svg>
+      </div>
+      <footer>
+        <div id="legend"></div>
+        <div class="zoom">
+          <button aria-label="축소"><i data-icon="minus"></i></button>
+          <button aria-label="화면 맞춤" title="화면 맞춤">100%</button>
+          <button aria-label="확대"><i data-icon="plus"></i></button>
+        </div>
+      </footer>
+    </section>
+    <aside aria-label="설계 정보">
+      <div id="detail" aria-live="polite"></div>
+      <div class="actions">
+        <a id="official" target="_blank" rel="noopener">공식 규정 <i data-icon="out"></i></a>
+        <button id="save" title="Mermaid 원본 다운로드">Mermaid <i data-icon="download"></i></button>
+      </div>
+    </aside>
+  </div>
+  <div class="note"><i data-icon="info"></i>HEVEN 신규 전장 설계안 · 화살표는 기능 간 연결을 나타내며 실제 배선 순서와 극성은 생략했습니다.</div>
+</main>
+<dialog aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle">전장 규정 비교</h2><form method="dialog"><button aria-label="닫기"><i data-icon="close"></i></button></form></div>
+  <div id="rules"></div>
+</dialog>
+<dialog id="mobile-info" aria-label="블록 정보">
+  <form method="dialog"><button aria-label="닫기"><i data-icon="close"></i></button></form>
+</dialog>
+<script src="model.js?v=5"></script>
+<script src="graph.js?v=5"></script>
+<script src="comparison.js"></script>
+<script src="icons.js"></script>
+<script src="routing.js"></script>
+<script src="app.js?v=5"></script>
+</body></html>

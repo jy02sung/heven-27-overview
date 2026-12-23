@@ -6,12 +6,11 @@ flowchart LR
   link["DC 링크 · 인버터 측"]
   bms["BMS · 셀 감시"]
   dis["방전 회로 · LV 상실 포함"]
-  mp["TSMP · 직결 · 무퓨즈"]
   inv["인버터 L / R · 좌우 독립 제어"]
   lv["LV 배터리 · 12 V 제안"]
   ms["LVMS · LV 주 스위치"]
   pdm["PDM · 분기별 보호"]
-  dash["클러스터 · 표시 · SD 기록"]
+  mp["TSMP · 직결 · 무퓨즈"]
   motor["모터 L / R · 전진 · 후진"]
   stop["정지 버튼 ×3 · 좌 · 우 · 운전석"]
   bots["BOTS · 페달 과행정"]
@@ -20,37 +19,40 @@ flowchart LR
   lamp["적색 표시등 · 주 스위치 + 차단"]
   gear["기어 입력 · R / N / D"]
   sensors["차량 센서 · WSS · 조향 · IMU"]
-  start["시동 버튼 · 운전석 조작"]
-  apps["APPS ×2 · 이중화 제안"]
   vcu["VCU · STM32 제안"]
   can["CAN · 차량 네트워크"]
+  dash["클러스터 · 표시 · SD 기록"]
+  apps["APPS ×2 · 이중화 제안"]
+  start["시동 버튼 · 운전석 조작"]
   rtd["RTD 로직 · 구동 허가"]
   sound["RTDS · 1–3 s · 80–90 dBA"]
+  brake["제동등 · 독립 분기"]
   pack -->|구동| fuse
   fuse -->|구동| air
   air -->|구동| meter
   meter -->|구동| link
   link -->|구동| inv
   inv -->|구동| motor
+  link -->|구동| dis
+  link -->|구동| mp
+  pack -->|신호| bms
+  ts -->|안전| sdc
+  sdc -->|안전| air
+  bms -->|안전| sdc
+  sdc -->|안전| lamp
   lv -->|LV| ms
-  ms -->|LV| pdm
-  pdm -->|LV| dash
   ms -->|안전| stop
   stop -->|안전| bots
   bots -->|안전| ts
-  ts -->|안전| sdc
-  vcu -->|신호| can
   start -->|안전| rtd
   rtd -->|안전| sound
-  sdc -->|안전| lamp
-  pack -->|신호| bms
-  bms -->|안전| sdc
-  sdc -->|안전| air
-  link -->|구동| mp
-  link -->|구동| dis
-  can -->|신호| inv
-  can -->|신호| dash
   sdc -->|안전| rtd
+  ms -->|LV| pdm
+  pdm -->|LV| brake
+  pdm -->|LV| dash
   gear -->|신호| vcu
-  apps -->|신호| vcu
+  vcu -->|신호| can
+  can -->|신호| dash
   sensors -->|신호| vcu
+  can -->|신호| inv
+  apps -->|신호| vcu

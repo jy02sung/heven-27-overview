@@ -20,3 +20,16 @@ for(const f of [false,true]){
  for(const k of keys){const [a,b,c,d]=m[k];doc+='|'+a+'|'+c+'|'+d+'|\n'}
  fs.writeFileSync(team+'.md',doc)
 }
+
+// A comparison must refer to a real block on both sides, including deep links.
+const comparisons=require('./comparison')
+const overlay=new Set()
+for (const {blocks,tab,name,kind} of comparisons) {
+  const target=blocks[0]==='lamp'?0:tab
+  blocks.forEach((id,i)=>assert(graph(Boolean(i),target).nodes[id],name+' '+id))
+  if(kind==='add'||kind==='remove') {
+    assert(graph(true,0).nodes[blocks[1]],name)
+    assert(!overlay.has(blocks[1]),name)
+    overlay.add(blocks[1])
+  }
+}

@@ -6,57 +6,68 @@ flowchart LR
   link["DC 링크 · 인버터 측"]
   bms["BMS · 셀 감시"]
   pre["초기 충전 · 실전압 ≥ 95%"]
+  hvd["HVD · 수동 분리"]
   dis["방전 회로 · SDC 개방 시"]
-  mp["TSMP · 저항 · GND"]
   inv["인버터 L / R · 좌우 독립 제어"]
   lv["LV 배터리 · 12 V 제안"]
   ms["LVMS · LV 주 스위치"]
   pdm["PDM · 분기별 보호"]
-  dash["클러스터 · 표시 · SD 기록"]
+  mp["TSMP · 저항 · GND"]
   motor["모터 L / R · 후진 금지"]
   stop["정지 버튼 ×3 · 좌 · 우 · 운전석"]
   bots["BOTS · 페달 과행정"]
   ts["TSMS · 구동 주 스위치"]
   sdc["차단 회로 · SDC · 직접 공급"]
   lamp["TSAL · 적색 · 녹색"]
-  sense["압력 · DC 전류 · BSPD 직결"]
+  charge["충전 SDC · 충전용 차단 회로"]
+  reset["외부 리셋 · 보호 동작 복귀"]
   bsp["BSPD · 독립 PCB"]
   imd["IMD · 절연 감시"]
   lock["인터락 · HVD 등"]
-  start["시동 버튼 · 브레이크 필수"]
-  apps["APPS ×2 · 전기적 분리"]
+  gear["기어 입력 · N / D"]
+  sensors["차량 센서 · WSS · 조향 · IMU"]
   vcu["VCU · STM32 제안"]
   can["CAN · 차량 네트워크"]
+  dash["클러스터 · 표시 · SD 기록"]
+  apps["APPS ×2 · 전기적 분리"]
+  start["시동 버튼 · 브레이크 필수"]
   rtd["RTD 로직 · 구동 허가"]
   sound["RTDS · 1–3 s · 80–90 dBA"]
+  brake["제동등 · 독립 분기"]
   pack -->|구동| fuse
   fuse -->|구동| air
   air -->|구동| meter
   meter -->|구동| link
   link -->|구동| inv
   inv -->|구동| motor
+  link -->|구동| dis
+  link -->|구동| mp
+  pack -->|신호| bms
+  ts -->|안전| sdc
+  sdc -->|안전| air
+  bms -->|안전| sdc
+  link -->|안전| lamp
+  hvd -->|안전| lock
+  lock -->|안전| sdc
+  sdc -->|안전| pre
+  imd -->|안전| sdc
   lv -->|LV| ms
-  ms -->|LV| pdm
-  pdm -->|LV| dash
   ms -->|안전| stop
   stop -->|안전| bots
   bots -->|안전| ts
-  ts -->|안전| sdc
-  vcu -->|신호| can
   start -->|안전| rtd
   rtd -->|안전| sound
-  link -->|안전| lamp
-  pack -->|신호| bms
-  bms -->|안전| sdc
-  sdc -->|안전| air
-  link -->|구동| mp
-  link -->|구동| dis
-  can -->|신호| inv
-  can -->|신호| dash
   sdc -->|안전| rtd
-  sense -->|안전| bsp
+  reset -->|안전| sdc
   bsp -->|안전| sdc
-  imd -->|안전| sdc
-  lock -->|안전| sdc
-  sdc -->|안전| pre
+  bms -->|안전| charge
+  imd -->|안전| charge
+  ms -->|LV| pdm
+  pdm -->|LV| brake
+  pdm -->|LV| dash
+  gear -->|신호| vcu
+  vcu -->|신호| can
+  can -->|신호| dash
+  sensors -->|신호| vcu
+  can -->|신호| inv
   apps -->|신호| inv

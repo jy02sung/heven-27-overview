@@ -16,11 +16,11 @@ flowchart LR
   ms -->|안전| stop
   stop -->|안전| bots
   bots -->|안전| ts
-  sdc -->|안전| air
-  sdc -->|안전| dis
   start -->|안전| rtd
   rtd -->|안전| sound
   sdc -->|안전| rtd
+  sdc -->|안전| air
+  sdc -->|안전| dis
+  bms -->|안전| sdc
   ts -->|안전| sdc
   sdc -->|안전| lamp
-  bms -->|안전| sdc

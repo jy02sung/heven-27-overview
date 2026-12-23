@@ -9,13 +9,13 @@ flowchart LR
   hvd["HVD · 수동 분리"]
   dis["방전 회로 · SDC 개방 시"]
   mp["TSMP · 저항 · GND"]
-  inv["인버터 L / R · 좌우 독립 제어"]
-  motor["모터 L / R · 후진 금지"]
   imd["IMD · 절연 감시"]
   lock["인터락 · HVD 등"]
   ts["TSMS · 구동 주 스위치"]
   sdc["차단 회로 · SDC · 직접 공급"]
   lamp["TSAL · 적색 · 녹색"]
+  inv["인버터 L / R · 좌우 독립 제어"]
+  motor["모터 L / R · 후진 금지"]
   pack -->|구동| fuse
   fuse -->|구동| air
   air -->|구동| hvd
@@ -29,8 +29,8 @@ flowchart LR
   ts -->|안전| sdc
   sdc -->|안전| air
   bms -->|안전| sdc
+  link -->|안전| lamp
   hvd -->|안전| lock
   lock -->|안전| sdc
   sdc -->|안전| pre
   imd -->|안전| sdc
-  link -->|안전| lamp

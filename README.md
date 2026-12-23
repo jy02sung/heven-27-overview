@@ -1,10 +1,14 @@
 # HEVEN 27 · 전장 시스템 구성도
 
-[ESK → FSK 전장 변경점](https://jy02sung.github.io/heven-27-overview/changes.html) · [ESK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#esk-0) · [FSK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#fsk-0) · [ESK Mermaid 및 블록 설명](ESK.md) · [FSK Mermaid 및 블록 설명](FSK.md)
+[ESK → FSK 전장 변경점](https://jy02sung.github.io/heven-27-overview/#diff-0) · [ESK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#esk-0) · [FSK 구성도 열기](https://jy02sung.github.io/heven-27-overview/#fsk-0) · [ESK Mermaid 및 블록 설명](ESK.md) · [FSK Mermaid 및 블록 설명](FSK.md)
 
 **설계 범위**는 차체와 에어로 파츠를 제외한 전장 전체다. 구동 팩부터 저전압 전원, 안전회로, 센서, 제어기, 표시장치, 하니스까지 HEVEN이 새로 구성한다. [2026 구성도](https://swallowlikeyoshi.github.io/heven-electric-diagram/)는 기능 분류에만 참고했다.
 
 두 화면 모두 **48 V급 좌우 독립 듀얼모터**를 가정한다. 실제 셀, 모터, 인버터, MCU, 회로 정격은 미정이다. 대회 전환은 설계안 비교 기능이다. 차단 회로와 측정점 등의 하드웨어도 달라진다. 이 문서는 개념 검토용이며 제작용 결선도나 검차 적합 판정을 대신하지 않는다.
+
+## 변경점 보기
+
+대회 선택 옆 **변경점**을 누르면 같은 구성도에서 FSK에 추가하는 기능 6개와 제거하는 후진 기능 1개를 강조한다. HVD와 인터락, BSPD와 관련 센서는 각각 한 항목으로 묶었다. 상세 탭에서는 해당 화면에 등장하는 항목만 집계한다. 변경점을 다시 누르면 원래 대회로 돌아간다. **규정 비교**에서 사양 변경과 공통 기능까지 모두 확인할 수 있다.
 
 ## 규정 대조
 

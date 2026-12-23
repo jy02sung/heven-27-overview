@@ -15,19 +15,19 @@ flowchart LR
   start["시동 버튼 · 운전석 조작"]
   rtd["RTD 로직 · 구동 허가"]
   sound["RTDS · 1–3 s · 80–90 dBA"]
-  lv -->|LV| ms
   ms -->|LV| pdm
   pdm -->|LV| brake
-  pdm -->|LV| vcu
   pdm -->|LV| dash
   gear -->|신호| vcu
   vcu -->|신호| can
   can -->|신호| dash
   sensors -->|신호| vcu
   can -->|신호| inv
+  apps -->|신호| vcu
   inv -->|구동| motor
-  bms -->|신호| can
+  lv -->|LV| ms
+  pdm -->|LV| vcu
   start -->|안전| rtd
   rtd -->|안전| sound
-  rtd -->|신호| vcu
-  apps -->|신호| vcu
+  rtd -->|안전| vcu
+  bms -->|신호| can
