@@ -15,11 +15,25 @@ function layout(g) {
   }
 }
 function center([i,j]) { return [col*(i+.5)+4, row*(j+.5)+6] }
+const bendRadius = 5
+const arrowRun = 8 // SVG marker width, in diagram units
+function reserveArrowSpace(path) {
+  if (path.length < 3) return
+  // Slide the last crosswise segment away from the block. Otherwise
+  // rounding can consume the final line and leave the marker sideways.
+  const tip = path.at(-1), elbow = path.at(-2)
+  const axis = tip[0] === elbow[0] ? 1 : 0
+  const run = tip[axis] - elbow[axis]
+  if (Math.abs(run) < bendRadius + arrowRun) {
+    elbow[axis] = tip[axis] - Math.sign(run) * (bendRadius + arrowRun)
+    path.at(-3)[axis] = elbow[axis]
+  }
+}
 function rounded(points) {
   let d = 'M'+points[0]
   for (let i=1; i<points.length-1; i++) {
     const [x,y] = points[i]
-    const step = ([u,v]) => [x+Math.sign(u-x)*5,y+Math.sign(v-y)*5]
+    const step = ([u,v]) => [x+Math.sign(u-x)*bendRadius,y+Math.sign(v-y)*bendRadius]
     d += ' L'+step(points[i-1])+' Q'+points[i]+' '+step(points[i+1])
   }
   return d+' L'+points.at(-1)
@@ -39,7 +53,7 @@ function routeWires(g) {
     }
     return cost
   }
-  return g.edges.map(([a,b])=>{
+  const paths = g.edges.map(([a,b])=>{
     const [x,y]=center(g.nodes[a]), [u,v]=center(g.nodes[b])
     const dx=Math.sign(u-x),dy=Math.sign(v-y), options=[]
     if (!dy && Math.abs(x-u)===col) options.push([[x+dx*halfW,y],[u-dx*(halfW+2),v]])
@@ -61,6 +75,26 @@ function routeWires(g) {
     }
     const best=options.map(path=>({path,cost:price(path)})).sort((a,b)=>a.cost-b.cost)[0].path
     best.slice(1).forEach((p,i)=>used.push([...best[i],...p]))
-    return rounded(best)
+    return best
+  })
+
+  // Keep direct links centered. Stagger only the tips of bent links that
+  // would otherwise land on top of another arrowhead on the same face.
+  const tips = paths.filter(p=>p.length===2).map(p=>p.at(-1))
+  return paths.map((path,i)=>{
+    if (path.length>2) {
+      reserveArrowSpace(path)
+      const tip=path.at(-1), elbow=path.at(-2)
+      const axis=tip[0]===elbow[0] ? 0 : 1
+      const mid=center(g.nodes[g.edges[i][1]])[axis]
+      const ports=[tip[axis],mid-10,mid,mid+10,mid-20,mid+20]
+      for (const next of ports.sort((a,b)=>Math.abs(a-tip[axis])-Math.abs(b-tip[axis]))) {
+        if (tips.some(p=>p[1-axis]===tip[1-axis] && Math.abs(p[axis]-next)<10)) continue
+        elbow[axis]=tip[axis]=next
+        break
+      }
+      tips.push(tip)
+    }
+    return rounded(path)
   })
 }
